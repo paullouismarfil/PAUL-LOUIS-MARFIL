@@ -1,10 +1,13 @@
 import { useState, useEffect, useRef } from "react";
 import {
   MapPin, Mail, ArrowUpRight, Moon, Sun, MessageSquare,
-  ShieldCheck, Cpu, Monitor, Code, Database, Award, Star, X, Send, Sparkles
+  ShieldCheck, Cpu, Monitor, Code, Database, Award, Star, X, Send, Sparkles,
+  Download, Calendar
 } from "lucide-react";
 import lightPic from './assets/e.jpg'; 
 import darkPic from './assets/w.jpg';
+// 💡 MAG-IMPORT KA NG PICTURE NG PROJECT MO RITO, HALIMBAWA:
+// import swracmsPic from './assets/swracms.jpg'; 
 
 // ═══════════════════════════════════════════════════════════════════
 // ✏️  YOUR DATA — Edit everything in this block
@@ -14,6 +17,7 @@ const ME = {
   title: "Junior Full-Stack Developer",
   location: "Alangan, Sibalom, Antique, Philippines",
   email: "paullouismarfil27@gmail.com",
+  resumeUrl: "src/assets/paul-louis-marfil.pdf", // 💡 Ilagay ang iyong resume PDF file sa 'public' folder at pangalanan ito ng ganito.
 
   lightPhoto: lightPic,
   darkPhoto: darkPic,
@@ -29,10 +33,10 @@ const ME = {
   ],
 
   techStack: {
-    Frontend: ["React", "Vite", "Tailwind CSS", "JavaScript", "HTML", "CSS"],
+    Frontend: ["React", "Vite", "Tailwind", "JavaScript", "HTML", "CSS"],
     "Backend & DB": ["Node.js", "Supabase", "PostgreSQL", "MySQL", "REST APIs"],
     "Auth": ["Supabase Auth", "Google Auth"],
-    "Tools & AI": ["AI Prompting", "Git", "GitHub", "ChatGPT", "Gemini AI"],
+    "Tools & AI": [ "Git", "GitHub", "ChatGPT", "Gemini AI"],
   },
 
   services: [
@@ -48,6 +52,8 @@ const ME = {
       desc: "A comprehensive full-stack capstone web platform designed to streamline, track, and automate waste collection records and scheduling operations.",
       tech: ["React", "Tailwind CSS", "Supabase", "PostgreSQL", "Vite", "Vercel"],
       url: "https://capstone-swracms.vercel.app/",
+      date: "Jan 2026 – Dec 2026", // 💡 Petsa kung kailan ginawa at natapos
+      img: "src/assets/gg.png", // 💡 Ipalit mo rito yung inimport mong variable (ex: swracmsPic) kapag meron na.
     },
   ],
 
@@ -59,22 +65,22 @@ const ME = {
 
   certifications: [
     { title: "Computer Systems Servicing NC II", issuer: "TESDA", icon: "monitor" },
-    { title: "Intro to Cybersecurity", issuer: "Cisco Networking Academy", icon: "shield" },
-    { title: "Intro to IoT & Digital Transformation", issuer: "Cisco Networking Academy", icon: "cpu" },
+    { title: "Introduction to Cybersecurity", issuer: "Cisco Networking Academy", icon: "shield" },
+    { title: "Introduction to IoT & Digital Transformation", issuer: "Cisco Networking Academy", icon: "cpu" },
   ],
 
   recommendations: [
     {
       quote: "Paul is a dedicated IT professional who consistently delivers quality work. His ability to bridge hardware and software challenges makes him an invaluable team member.",
-      name: "Your Supervisor's Name",
-      role: "IT Director, ICTU – University of Antique",
+      name: "Mark Anthony Moises",
+      role: "ICTU Director – University of Antique",
     },
   ],
 
   socials: {
-    GitHub: "https://github.com/",
-    LinkedIn: "https://linkedin.com/",
-    Facebook: "https://facebook.com/",
+    GitHub: "https://github.com/paullouismarfil",
+    LinkedIn: "https://www.linkedin.com/feed/",
+    Facebook: "https://www.facebook.com/poollowis",
   },
 };
 
@@ -95,8 +101,8 @@ const getAIResponse = (input) => {
   if (query.includes("tesda") || query.includes("cert") || query.includes("cisco")) {
     return "He is TESDA NC II Certified in Computer Systems Servicing. He also holds professional Cisco Networking Academy certificates in Cybersecurity, IoT, and Digital Transformation.";
   }
-  if (query.includes("contact") || query.includes("email") || query.includes("hire")) {
-    return `You can message Paul straight at ${ME.email} or simply click the 'Send Email' button on the banner above to pitch a project!`;
+  if (query.includes("contact") || query.includes("email") || query.includes("hire") || query.includes("resume")) {
+    return `You can message Paul straight at ${ME.email}, pitch a project via email, or download his tech resume directly using the 'Download Resume' button at the top header!`;
   }
   return "I can answer specific questions regarding Paul's SWRaCMS project, his technical skills, TESDA credentials, or educational timeline. What would you like to know?";
 };
@@ -140,17 +146,19 @@ function Chip({ label, t }) {
   return <span className="chip-effect" style={{ fontSize: "0.6875rem", padding: "4px 10px", background: t.tag, border: `1px solid ${t.border}`, borderRadius: "7px", color: t.text, fontWeight: 600, display: "inline-block", transition: "all 0.2s ease" }}>{label}</span>;
 }
 
-function HoverCard({ children, t, style = {} }) {
+function HoverCard({ children, t, style = {}, noPadding = false }) {
   const [hov, setHov] = useState(false);
   return (
     <div
       onMouseEnter={() => setHov(true)}
       onMouseLeave={() => setHov(false)}
+      className="project-card-wrapper"
       style={{
-        background: hov ? t.cardAlt : t.card, border: `1px solid ${t.border}`, borderRadius: "16px", padding: "1.1rem",
+        background: hov ? t.cardAlt : t.card, border: `1px solid ${t.border}`, borderRadius: "16px", padding: noPadding ? "0" : "1.1rem",
         boxShadow: hov ? `0 10px 25px -5px ${t.shadowHover}` : `0 1px 3px ${t.shadow}`,
         transform: hov ? "translateY(-4px)" : "translateY(0)",
         transition: "background 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
+        overflow: "hidden",
         ...style,
       }}
     >
@@ -241,17 +249,46 @@ export default function App() {
           padding: 8px 16px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
           display: inline-flex; align-items: center; gap: 6px; cursor: pointer; transition: all 0.2s ease;
           box-shadow: 0 1px 2px ${t.shadow};
+          text-decoration: none;
         }
         .cta-btn:hover { background: ${t.cardAlt}; transform: translateY(-1px); box-shadow: 0 4px 12px ${t.shadowHover}; }
         
         .soc-link {
           display: flex; justify-content: space-between; align-items: center;
           padding: 10px 14px; background: ${t.card}; border: 1px solid ${t.border};
-          border-radius: 11px; color: ${t.text}; font-size: 0.8rem; font-weight: 600; transition: all 0.2s;
+          border-radius: 11px; color: ${t.text}; font-size: 0.8rem; font-weight: 600; transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+          text-decoration: none;
         }
-        .soc-link:hover { background: ${t.cardAlt}; }
-        .badge-link { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; background: ${t.accBg}; border: 1px solid ${t.accBorder}; border-radius: 7px; color: ${t.accText}; font-size: 0.75rem; font-weight: 700; }
-        .profile-box { width: 120px; height: 120px; border-radius: 20px; overflow: hidden; border: 1px solid ${t.border}; flex-shrink: 0; box-shadow: 0 4px 15px ${t.shadow}; }
+        .soc-link:hover { background: ${t.cardAlt}; transform: translateX(4px); }
+        .soc-link:hover svg { transform: translate(1px, -1px); transition: transform 0.2s ease; }
+        
+        .badge-link { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; background: ${t.accBg}; border: 1px solid ${t.accBorder}; border-radius: 7px; color: ${t.accText}; font-size: 0.75rem; font-weight: 700; transition: all 0.2s; text-decoration: none; }
+        .badge-link:hover { opacity: 0.9; transform: translateY(-0.5px); }
+        
+        .profile-box { width: 120px; height: 120px; border-radius: 20px; overflow: hidden; border: 1px solid ${t.border}; flex-shrink: 0; box-shadow: 0 4px 15px ${t.shadow}; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s; }
+        .profile-box:hover { transform: scale(1.04) rotate(1deg); box-shadow: 0 8px 24px ${t.shadowHover}, 0 0 0 3px rgba(59, 130, 246, 0.2); }
+        
+        .chip-effect:hover { background: ${isDark ? "rgba(59, 130, 246, 0.12)" : "#eff6ff"} !important; color: #3b82f6 !important; border-color: rgba(59, 130, 246, 0.3) !important; transform: translateY(-1.5px); }
+        
+        /* Project Image Effects */
+        .project-img-container { width: 100%; height: 180px; overflow: hidden; border-bottom: 1px solid ${t.border}; position: relative; }
+        .project-img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(20%); transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), filter 0.5s; }
+        .project-card-wrapper:hover .project-img { transform: scale(1.03); filter: grayscale(0%); }
+
+        /* Interactive Chat Glowing Pulse & Glass Effect */
+        .chat-floating-panel {
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          border: 1px solid ${isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.06)"} !important;
+          box-shadow: 0 20px 40px -5px rgba(0,0,0,0.3), 0 0 0 1px rgba(59, 130, 246, 0.05) !important;
+        }
+        .pulse-glow { position: relative; }
+        .pulse-glow::before {
+          content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+          border-radius: 50%; background: #3b82f6; opacity: 0.25; z-index: -1;
+          animation: pulseRing 2s cubic-bezier(0.215, 0.610, 0.355, 1) infinite;
+        }
+        @keyframes pulseRing { 0% { transform: scale(0.95); opacity: 0.5; } 100% { transform: scale(1.3); opacity: 0; } }
       `}</style>
 
       <div className="reveal-container" style={{ maxWidth: "1000px", margin: "0 auto", padding: "4rem 1.5rem 6rem" }}>
@@ -272,16 +309,21 @@ export default function App() {
               </p>
 
               <div style={{ marginTop: "0.75rem" }}>
-                <a href={ME.badge.href} className="badge-link"><Award size={13} /> {ME.badge.text}</a>
+                <a href={ME.badge.href} target="_blank" rel="noreferrer" className="badge-link"><Award size={13} /> {ME.badge.text}</a>
               </div>
 
               <p style={{ color: t.text, fontSize: "1.05rem", fontWeight: 500, marginTop: "0.8rem" }}>{ME.title}</p>
 
-              {/* DIRECT EMAIL ACTIBONG BUTTON (SAYO NA LINK PO) */}
-              <div style={{ display: "flex", gap: "0.6rem", marginTop: "1.25rem" }}>
+              {/* ACTION BUTTONS (EMAIL & DOWNLOAD RESUME) */}
+              <div style={{ display: "flex", gap: "0.6rem", marginTop: "1.25rem", flexWrap: "wrap" }}>
                 <a href={`mailto:${ME.email}`} className="cta-btn" style={{ background: isDark ? "rgba(59,130,246,0.1)" : "#eff6ff", borderColor: isDark ? "rgba(59,130,246,0.3)" : "#bfdbfe" }}>
                   <Mail size={14} style={{ strokeWidth: 2.5, color: "#3b82f6" }} /> 
                   <span style={{ color: isDark ? "#fff" : "#1d4ed8", fontWeight: 700 }}>Send Email</span>
+                </a>
+
+                <a href={ME.resumeUrl} download="Paul_Louis_Marfil_Resume.pdf" className="cta-btn">
+                  <Download size={14} style={{ strokeWidth: 2.5 }} />
+                  <span>Download Resume</span>
                 </a>
               </div>
             </div>
@@ -342,19 +384,31 @@ export default function App() {
             {/* FEATURED PROJECTS */}
             <section style={divider}>
               <SLabel t={t}>Featured Projects</SLabel>
-              <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
                 {ME.projects.map((p, i) => (
-                  <HoverCard key={i} t={t}>
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
-                      <div>
-                        <h3 style={{ color: t.strong, fontSize: "1rem", fontWeight: 700, margin: 0 }}>{p.title}</h3>
-                        <p style={{ color: t.muted, fontSize: "0.75rem", margin: "4px 0 0" }}>{p.subtitle}</p>
+                  <HoverCard key={i} t={t} noPadding={true}>
+                    {p.img && (
+                      <div className="project-img-container">
+                        <img src={p.img} alt={p.title} className="project-img" />
                       </div>
-                      <a href={p.url} target="_blank" rel="noreferrer" className="cta-btn" style={{ padding: "6px" }}><ArrowUpRight size={14} /></a>
-                    </div>
-                    <p style={{ color: t.text, fontSize: "0.85rem", lineHeight: 1.65, marginTop: "0.75rem" }}>{p.desc}</p>
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: "0.35rem", marginTop: "0.85rem" }}>
-                      {p.tech.map((tech) => <Chip key={tech} label={tech} t={t} />)}
+                    )}
+                    <div style={{ padding: "1.1rem" }}>
+                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "1rem" }}>
+                        <div>
+                          <h3 style={{ color: t.strong, fontSize: "1rem", fontWeight: 700, margin: 0 }}>{p.title}</h3>
+                          <p style={{ color: t.muted, fontSize: "0.75rem", margin: "4px 0 0" }}>{p.subtitle}</p>
+                          {p.date && (
+                            <p style={{ color: t.accText, fontSize: "0.7rem", fontWeight: 600, marginTop: "6px", display: "flex", alignItems: "center", gap: "4px" }}>
+                              <Calendar size={12} /> {p.date}
+                            </p>
+                          )}
+                        </div>
+                        <a href={p.url} target="_blank" rel="noreferrer" className="cta-btn" style={{ padding: "6px" }}><ArrowUpRight size={14} /></a>
+                      </div>
+                      <p style={{ color: t.text, fontSize: "0.85rem", lineHeight: 1.65, marginTop: "0.75rem" }}>{p.desc}</p>
+                      <div style={{ display: "flex", flexWrap: "wrap", gap: "0.35rem", marginTop: "0.85rem" }}>
+                        {p.tech.map((tech) => <Chip key={tech} label={tech} t={t} />)}
+                      </div>
                     </div>
                   </HoverCard>
                 ))}
@@ -376,7 +430,7 @@ export default function App() {
                       <CustomSocialIcon name={name} color={t.text} />
                       <span>{name}</span>
                     </div>
-                    <ArrowUpRight size={13} />
+                    <ArrowUpRight size={13} style={{ transition: "transform 0.2s ease" }} />
                   </a>
                 ))}
               </div>
@@ -444,10 +498,10 @@ export default function App() {
         
         {/* INTERACTIVE FLOATING BOX */}
         {isChatOpen && (
-          <div style={{ width: "340px", height: "420px", background: isDark ? "#1e1e24" : "#ffffff", border: `1px solid ${t.border}`, borderRadius: "16px", boxShadow: "0 12px 40px rgba(0,0,0,0.25)", display: "flex", flexDirection: "column", overflow: "hidden", marginBottom: "12px", animation: "revealUp 0.2s ease-out" }}>
+          <div className="chat-floating-panel" style={{ width: "340px", height: "420px", background: isDark ? "rgba(30, 30, 36, 0.85)" : "rgba(255, 255, 255, 0.9)", borderRadius: "16px", display: "flex", flexDirection: "column", overflow: "hidden", marginBottom: "12px", animation: "revealUp 0.25s cubic-bezier(0.34, 1.56, 0.64, 1)" }}>
             
             {/* PANEL HEADER */}
-            <div style={{ padding: "12px 16px", background: isDark ? "#141416" : "#f4f4f5", borderBottom: `1px solid ${t.border}`, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+            <div style={{ padding: "12px 16px", background: isDark ? "rgba(20, 20, 22, 0.9)" : "rgba(244, 244, 245, 0.9)", borderBottom: `1px solid ${t.border}`, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                 <Sparkles size={16} style={{ color: "#3b82f6", fill: "#3b82f6" }} />
                 <span style={{ fontWeight: 700, fontSize: "0.85rem", color: t.strong }}>Chat with IBOK</span>
@@ -481,15 +535,16 @@ export default function App() {
         {/* REUSABLE TOGGLE CHAT WIDGET ICON */}
         <button
           onClick={() => setIsChatOpen(!isChatOpen)}
+          className={!isChatOpen ? "pulse-glow" : ""}
           style={{
             float: "right", width: "52px", height: "52px", borderRadius: "50%",
             background: "#3b82f6", border: "none", color: "#ffffff",
             display: "flex", alignItems: "center", justifyContent: "center",
             boxShadow: "0 4px 16px rgba(59, 130, 246, 0.4)", cursor: "pointer",
-            transition: "transform 0.2s ease"
+            transition: "transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1)"
           }}
-          onMouseEnter={(e) => e.currentTarget.style.transform = "scale(1.05)"}
-          onMouseLeave={(e) => e.currentTarget.style.transform = "scale(1)"}
+          onMouseEnter={(e) => e.currentTarget.style.transform = "scale(1.08) rotate(5deg)"}
+          onMouseLeave={(e) => e.currentTarget.style.transform = "scale(1) rotate(0deg)"}
         >
           {isChatOpen ? <X size={22} /> : <MessageSquare size={22} />}
         </button>
