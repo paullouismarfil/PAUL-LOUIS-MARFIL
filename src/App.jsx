@@ -17,7 +17,7 @@ const ME = {
   title: "Junior Full-Stack Developer",
   location: "Alangan, Sibalom, Antique, Philippines",
   email: "paullouismarfil27@gmail.com",
-  resumeUrl: "paul-louis-marfil.pdf", // 💡 Ilagay ang iyong resume PDF file sa 'public' folder at pangalanan ito ng ganito.
+  resumeUrl: "/paul-louis-marfil.pdf", // 💡 Ilagay ang iyong resume PDF file sa 'public' folder at pangalanan ito ng ganito.
 
   lightPhoto: lightPic,
   darkPhoto: darkPic,
@@ -53,7 +53,7 @@ const ME = {
       tech: ["React", "Tailwind CSS", "Supabase", "PostgreSQL", "Vite", "Vercel"],
       url: "https://capstone-swracms.vercel.app/",
       date: "Jan 2026 – Dec 2026", // 💡 Petsa kung kailan ginawa at natapos
-      img: "gg.png", // 💡 Ipalit mo rito yung inimport mong variable (ex: swracmsPic) kapag meron na.
+      img: "/gg.png", // 💡 Ipalit mo rito yung inimport mong variable (ex: swracmsPic) kapag meron na.
     },
   ],
 
